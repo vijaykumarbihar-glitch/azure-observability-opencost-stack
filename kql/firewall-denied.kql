@@ -1,0 +1,5 @@
+AZFWNetworkRule
+| where TimeGenerated > ago(24h) and Action == "Deny"
+| summarize DeniedCount = count() by SourceIp, DestinationIp, DestinationPort, Protocol
+| order by DeniedCount desc
+| take 20
