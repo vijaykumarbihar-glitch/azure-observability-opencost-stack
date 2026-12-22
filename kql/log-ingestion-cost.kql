@@ -1,0 +1,5 @@
+Usage
+| where TimeGenerated > ago(30d) and IsBillable == true
+| summarize TotalGB = round(sum(Quantity) / 1024, 2) by DataType
+| order by TotalGB desc
+| take 15
