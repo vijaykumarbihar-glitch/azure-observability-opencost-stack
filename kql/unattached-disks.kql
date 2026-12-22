@@ -1,0 +1,5 @@
+Resources
+| where type == "microsoft.compute/disks"
+| where properties.diskState == "Unattached"
+| project name, resourceGroup, subscriptionId, location, diskSizeGB = properties.diskSizeGB, sku = sku.name
+| order by diskSizeGB desc
